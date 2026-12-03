@@ -39,6 +39,9 @@ add_website_css("""
     border-style: solid;
     border-width: 0px;
 }
+input[type="text"] {
+width: 60px;
+}
 """)
 
     
@@ -241,10 +244,10 @@ def deck_screen(state: State) -> Page:
         "\n",
         str(get_name(state.current_deck[state.card_view_index])),
         "\n",
-        TextBox("new_index",state.card_view_index+1),
-        Button("Go to card", "go_to_card"),
         Button("<---","prevcard"),
         Button("--->","nextcard"),
+        TextBox("new_index",state.card_view_index+1),
+        Button("Go to card #", "go_to_card"),
         "\nDeal ",
         TextBox("hand_size"),
         " cards from ",
@@ -339,13 +342,15 @@ def hand(state:State, hand_size: str, draw_pos: str) -> Page:
     
     return Page(state, [
         *rows,
-        Button("Put back", "put_back"),
         Button("Throw away", "throw_away"),
+        Button("Put back", "put_back"),
+        " into ",
+        SelectBox("draw_pos", ["front","back"], state.recent_draw_pos),
         ])
 
 @route
-def put_back(state:State) -> Page:
-    if state.recent_draw_pos == "front":
+def put_back(state:State, draw_pos:str) -> Page:
+    if draw_pos == "front":
         newDeck = state.current_hand + state.current_deck
         state.current_deck = newDeck
     else:
@@ -405,3 +410,4 @@ def go_to_card(state:State, new_index: str) -> Page:
 
 
 start_server(State(generate_standard_deck(), [], 0, 0, "", "back"))
+
