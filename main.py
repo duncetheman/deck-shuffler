@@ -15,6 +15,11 @@ set_site_information(
 hide_debug_information()
 set_website_framed(False)
 
+"""
+3 CSS stylings. I didnt bother styling the whole website, but i created a style for the card ascii arts since it looked really weird without it.
+I know I didn't have to copy the entire style of the first one to make the red version, but I couldn't figure out how :P
+Then I shrunk all text boxes with the final style since you're only inputting numbers anyway
+"""
 add_website_css("""
 .asciiart {
     line-height: 0.4;
@@ -80,7 +85,7 @@ def get_symbol(card: Card) -> str:
     if card.number == 1:
         return "Ace"
     if card.number >= 11:
-        return ["Jack","Queen","King"][card.number-11]
+        return ["Jack","Queen","King"][card.number-11] #cleaner than just having 3 more if statements for these
     else:
         return str(card.number)
     
@@ -259,7 +264,7 @@ def deck_screen(state: State) -> Page:
 @route
 def reset(state:State) -> Page:
     state.current_deck = generate_standard_deck()
-    state.operations_tally = 0
+    state. = 0
     return deck_screen(state)
 
 @route
@@ -310,7 +315,7 @@ def remove(state:State, card_indices:list[str]) -> Page:
 
 @route
 def hand(state:State, hand_size: str, draw_pos: str) -> Page:
-    #test that hand_size is an int
+    #Only continue if hand_size can actually be converted to an int
     try:
         print(int(hand_size))
     except ValueError:
